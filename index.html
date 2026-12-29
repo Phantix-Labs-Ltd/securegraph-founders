@@ -21,17 +21,17 @@
 <form id="apply" novalidate>
 <div><label class="name" for="link">Your website or app link</label><input type="url" id="link" maxlength="120" inputmode="url" autocomplete="url" autocapitalize="none" placeholder="yourstartup.com"></div>
 <label class="check" for="own"><input type="checkbox" id="own"><span>I own this product, or I'm authorised to approve a security test of it.</span></label>
+<fieldset><legend>What should we test?</legend><div class="pick" id="type"></div></fieldset>
+<fieldset><legend>Who wants proof that it's secure?</legend><div class="pick" id="reason"></div></fieldset>
+<div><button class="btn" id="send" type="submit">Apply on WhatsApp</button><p class="error" id="error" role="alert"></p>
+<p class="note" id="sendnote">This opens a WhatsApp chat with our founder and saves these answers. If you get a place, we reply in that chat with your private page. Nothing is tested until you approve the scope.</p></div>
+<section class="scan" id="meanwhile" aria-labelledby="meantitle" hidden><h2 id="meantitle">You don't have to wait for us</h2><p class="note">Run a free pentest of your own domain today, whether or not you get a place. You don't need a card.</p><div><a data-register class="btn quiet" href="https://console.securegraph.io/register">Run a free pentest</a></div></section>
 <section class="scan" id="scan" aria-labelledby="scantitle" hidden>
 <h2 id="scantitle" tabindex="-1"></h2><p class="note" id="scantext"></p>
 <div id="scanform"><label class="name" for="email" id="emaillabel"></label><input type="email" id="email" maxlength="254" inputmode="email" autocomplete="email" autocapitalize="none">
 <p class="note">We send a link to this address, then your report. Nothing is scanned until you open the link, because that proves the domain is yours. See our <a href="https://securegraph.io/privacy">privacy policy</a>.</p>
-<div id="captcha"></div><button class="btn quiet" id="scansend" type="button">Scan my domain</button><p class="error" id="scanerror" role="alert"></p></div>
+<div id="captcha"></div><button class="btn quiet" id="scansend" type="button">Scan my domain</button><p class="error" id="scanerror" role="alert"></p><button class="btn quiet" id="recheck" type="button" hidden>Try the bot check again</button></div>
 </section><p class="note" id="noscan" hidden></p>
-<fieldset><legend>What should we test?</legend><div class="pick" id="type"></div></fieldset>
-<fieldset><legend>Who wants proof that it's secure?</legend><div class="pick" id="reason"></div></fieldset>
-<div><button class="btn" id="send" type="submit">Apply on WhatsApp</button><p class="error" id="error" role="alert"></p>
-<p class="note" id="sendnote">When you apply, we save these answers and open WhatsApp. The full test starts only after you approve the scope.</p></div>
-<section class="scan" id="meanwhile" aria-labelledby="meantitle" hidden><h2 id="meantitle">You don't have to wait for us</h2><p class="note">Run a free pentest of your own domain today, whether or not you get a place. You don't need a card.</p><div><a data-register class="btn quiet" href="https://console.securegraph.io/register">Run a free pentest</a></div></section>
 </form></div>
 <aside class="sheet" aria-live="polite" aria-label="Your test plan">
 <div><p class="who" id="who">Your startup</p><p class="sub" id="sub"></p></div>

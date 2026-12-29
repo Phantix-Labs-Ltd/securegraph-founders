@@ -24,7 +24,7 @@ Private links carry the startup's name and stage in the link itself. Anyone with
 
 ## Quick scan
 
-1. A founder adds their domain and confirms that they can approve a test of it. The scan form opens under the domain.
+1. A founder adds their domain and confirms that they can approve a test of it. The scan form opens under the Apply button, so it never stands between a founder and WhatsApp.
 2. They enter a work email at the same domain and pass the Cloudflare Turnstile check.
 3. The page sends the request to `/api/v1/funnel/test-pentest`. `vercel.json` passes that and four other public routes to the SecureGraph API. No other API route is reachable through this site.
 4. SecureGraph emails a link. The scan joins the queue only after the founder opens it. The queue runs twice a day, and the report arrives by email.
