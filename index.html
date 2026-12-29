@@ -3,6 +3,7 @@
 <title>SecureGraph founders round</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 <meta name="description" content="Ten startups get a free security test, guided by the founder. See what we would test first in yours.">
+<link rel="canonical" href="{{URL}}/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="What would we test first in your startup?">
 <meta property="og:description" content="Ten startups get a free security test, guided by the founder of SecureGraph. Priority goes to fintech, healthtech and others with strict compliance or data protection rules.">
@@ -23,13 +24,13 @@
 <section class="scan" id="scan" aria-labelledby="scantitle" hidden>
 <h2 id="scantitle" tabindex="-1"></h2><p class="note" id="scantext"></p>
 <div id="scanform"><label class="name" for="email" id="emaillabel"></label><input type="email" id="email" maxlength="254" inputmode="email" autocomplete="email" autocapitalize="none">
-<p class="note">We send a link to this address. Nothing is scanned until you open it, because that proves the domain is yours.</p>
+<p class="note">We send a link to this address, then your report. Nothing is scanned until you open the link, because that proves the domain is yours. See our <a href="https://securegraph.io/privacy">privacy policy</a>.</p>
 <div id="captcha"></div><button class="btn quiet" id="scansend" type="button">Scan my domain</button><p class="error" id="scanerror" role="alert"></p></div>
 </section><p class="note" id="noscan" hidden></p>
 <fieldset><legend>What should we test?</legend><div class="pick" id="type"></div></fieldset>
 <fieldset><legend>Who wants proof that it's secure?</legend><div class="pick" id="reason"></div></fieldset>
 <div><button class="btn" id="send" type="submit">Apply on WhatsApp</button><p class="error" id="error" role="alert"></p>
-<p class="note">Your answers stay on this device until you send the message or ask for a scan. The full test starts only after you approve the scope.</p></div>
+<p class="note">When you apply, we save these answers and open WhatsApp. The full test starts only after you approve the scope.</p></div>
 </form></div>
 <aside class="sheet" aria-live="polite" aria-label="Your test plan">
 <div><p class="who" id="who">Your startup</p><p class="sub" id="sub"></p></div>

@@ -24,7 +24,7 @@ Private links carry the startup's name and stage in the link itself. Anyone with
 
 1. A founder adds their domain and confirms that they can approve a test of it. The scan form opens under the domain.
 2. They enter a work email at the same domain and pass the Cloudflare Turnstile check.
-3. The page sends the request to `/api/v1/funnel/test-pentest`. `vercel.json` passes that and three other public scan routes to the SecureGraph API. No other API route is reachable through this site.
+3. The page sends the request to `/api/v1/funnel/test-pentest`. `vercel.json` passes that and four other public routes to the SecureGraph API. No other API route is reachable through this site.
 4. SecureGraph emails a link. The scan joins the queue only after the founder opens it. The queue runs twice a day, and the report arrives by email.
 
 The checks in `scan.js` only give quick feedback. The API enforces every rule again, including one scan for each domain.
@@ -32,6 +32,10 @@ The checks in `scan.js` only give quick feedback. The API enforces every rule ag
 For the emailed links to end on this site, set `FUNNEL_PUBLIC_BASE_URL=https://founders.securegraph.io` on the API after this site is live.
 
 The Turnstile check works only on `securegraph.io` and its subdomains, so you can't send a scan from localhost or a Vercel preview address.
+
+## Applications
+
+When a founder taps "Apply on WhatsApp", the page also posts the same answers to `/api/v1/funnel/founders`. They appear in the staff portal under Demos, with the source "founders-round", even if the message is never sent.
 
 ## Deploy
 

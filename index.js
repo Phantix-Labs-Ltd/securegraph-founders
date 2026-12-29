@@ -39,6 +39,12 @@
     const v = read(), gap = missing(v);
     $("error").textContent = gap ? gap[1] : "";
     if (gap) return $(gap[0]).focus();
+    // Keeps the application even if the WhatsApp message is never sent. It never holds the founder up.
+    try {
+      fetch("/api/v1/funnel/founders", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        link: v.link, startup: v.startup || SCAN.host(v.link).slice(0, 60), test: v.type, asked_by: v.reason, authorized: true,
+        invited_by: from || null, scan_email: SCAN.email && SCAN.done === SCAN.host(v.link) ? SCAN.email : null }) }).catch(() => {});
+    } catch {}
     location.href = UTIL.wa(`Hi, I'd like a place in the SecureGraph founders round.\n\nStartup: ${v.startup}\nTest: ${PLANS.types[v.type].label}\nLink: ${v.link}\nWho wants proof: ${PLANS.reasons[v.reason].label}\nI can approve a test of this product: Yes` + (SCAN.done && SCAN.done === SCAN.host(v.link) ? `\nQuick scan: requested for ${SCAN.done}` : "") + (from ? `\nInvited by: ${from}` : ""));
   });
   const link = SITE.url + (from ? "/?from=" + encodeURIComponent(from) : "/");

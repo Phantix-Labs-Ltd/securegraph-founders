@@ -6,6 +6,7 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/api/v1/funnel/test-pentest", "destination": "https://pea.securegraph.io/api/v1/funnel/test-pentest" },
+    { "source": "/api/v1/funnel/founders", "destination": "https://pea.securegraph.io/api/v1/funnel/founders" },
     { "source": "/api/v1/funnel/verify", "destination": "https://pea.securegraph.io/api/v1/funnel/verify" },
     { "source": "/api/v1/funnel/optout", "destination": "https://pea.securegraph.io/api/v1/funnel/optout" },
     { "source": "/api/v1/funnel/report/:token", "destination": "https://pea.securegraph.io/api/v1/funnel/report/:token" }

@@ -26,7 +26,7 @@
   const base = h => { const p = h.split("."); return p.slice(p.length > 2 && p.at(-1).length === 2 && /^(com|co|org|net|gov|edu|ac)$/.test(p.at(-2)) ? -3 : -2).join("."); };
   const shared = h => SHARED.some(s => h === s || h.endsWith("." + s));
 
-  const SCAN = window.SCAN = { host, base, shared, done: "", start({ link, own, scanned, changed }) {
+  const SCAN = window.SCAN = { host, base, shared, done: "", email: "", start({ link, own, scanned, changed }) {
     let token = "", widget = null, loading = false, busy = false, timer = 0, shown = "", sentTo = "";
     if (typeof scanned === "string" && host(scanned) === scanned) SCAN.done = scanned;
     const say = text => { $("scanerror").textContent = text; };
@@ -81,7 +81,7 @@
           why = typeof detail === "string" && Object.hasOwn(REASONS, detail) ? REASONS[detail] : res.status === 429 ? "Too many requests from your network. Try again in an hour." : "The scan request didn't go through. Try again in a few minutes."; }
       } catch { why = "We couldn't tell if your request went through. Check your inbox before you try again."; }
       busy = false; token = ""; if (widget !== null) turnstile.reset(widget);
-      if (ok) { SCAN.done = target; sentTo = email; $("email").value = ""; changed(); }
+      if (ok) { SCAN.done = target; SCAN.email = sentTo = email; $("email").value = ""; changed(); }
       show(); if (ok && shown === target) $("scantitle").focus(); else if (!ok) say(why);
     };
     link.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(show, 500); }); link.addEventListener("change", show);
