@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<title>SecureGraph founders round</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<meta name="description" content="Ten startups get a free security test, guided by the founder. See what we would test first in yours.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What would we test first in your startup?">
+<meta property="og:description" content="Ten startups get a free security test, guided by the founder of SecureGraph. Priority goes to fintech, healthtech and others with strict compliance or data protection rules.">
+<meta property="og:image" content="{{URL}}/og.png">
+<meta property="og:url" content="{{URL}}">
+<meta name="twitter:card" content="summary_large_image">
+</head><body>
+<header><div class="wrap"><a href="https://securegraph.io"><img src="logo.svg" alt="SecureGraph by Phantix" width="164" height="42"></a><a class="text" href="#how">How it works</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div>
+<div class="intro"><h1>What would we test first in your startup?</h1>
+<p class="lead">Ten startups get a free security test, guided by our founder from the first call to the final report. We also send in a swarm of bots, then help you stop them.</p>
+<p class="priority"><strong>Priority goes to high-stakes startups</strong>Fintech, healthtech, and others that handle sensitive personal data or must meet strict compliance and data protection rules.</p></div>
+<form id="apply" novalidate>
+<div><label class="name" for="link">Your website or app link</label><input type="url" id="link" maxlength="120" inputmode="url" autocomplete="url" autocapitalize="none" placeholder="yourstartup.com"></div>
+<label class="check" for="own"><input type="checkbox" id="own"><span>I own this product, or I'm authorised to approve a security test of it.</span></label>
+<section class="scan" id="scan" aria-labelledby="scantitle" hidden>
+<h2 id="scantitle" tabindex="-1"></h2><p class="note" id="scantext"></p>
+<div id="scanform"><label class="name" for="email" id="emaillabel"></label><input type="email" id="email" maxlength="254" inputmode="email" autocomplete="email" autocapitalize="none">
+<p class="note">We send a link to this address. Nothing is scanned until you open it, because that proves the domain is yours.</p>
+<div id="captcha"></div><button class="btn quiet" id="scansend" type="button">Scan my domain</button><p class="error" id="scanerror" role="alert"></p></div>
+</section><p class="note" id="noscan" hidden></p>
+<fieldset><legend>What should we test?</legend><div class="pick" id="type"></div></fieldset>
+<fieldset><legend>Who wants proof that it's secure?</legend><div class="pick" id="reason"></div></fieldset>
+<div><button class="btn" id="send" type="submit">Apply on WhatsApp</button><p class="error" id="error" role="alert"></p>
+<p class="note">Your answers stay on this device until you send the message or ask for a scan. The full test starts only after you approve the scope.</p></div>
+</form></div>
+<aside class="sheet" aria-live="polite" aria-label="Your test plan">
+<div><p class="who" id="who">Your startup</p><p class="sub" id="sub"></p></div>
+<div><h3>What we'd test first</h3><ol class="tests" id="tests"></ol></div>
+<div id="bots"><h3>Then we'd send in the bots</h3><p id="swarmtext"></p></div>
+<div class="result"><span>What you'd walk away with</span><p id="result"></p></div>
+</aside>
+</div></section>
+<section class="stone band" id="how"><div class="wrap">
+<div class="head"><h2>From first call to fixed</h2><p class="lead">You get a private page for your startup that shows where your test is and what happens next.</p></div>
+<ol class="steps">
+<li><h3>Scope call</h3><p>We set it all up with you. You approve what gets tested in one tap.</p></li>
+<li><h3>Test</h3><p>We confirm the product is yours, then test only what you approved.</p></li>
+<li><h3>Report call</h3><p>We go through what's real, what it means and what to fix first.</p></li>
+<li><h3>Retest and share</h3><p>You fix it and we check again, bots included. If no serious issue is left open, you get a badge and a public page to share.</p></li>
+</ol></div></section>
+<section class="band" id="bots-section"><div class="wrap swarm">
+<div class="say"><h2>How many of your new users are bots?</h2><p class="lead">We send a swarm of AI agents to your sign-up, login and forms, acting the way bots on the internet do. We help you stop the ones that get through, then send the swarm again to check.</p>
+<fieldset><legend>See the difference</legend><div class="pick"><label><input type="radio" name="fixes" value="before" checked><span>Before the fixes</span></label><label><input type="radio" name="fixes" value="after"><span>After the fixes</span></label></div></fieldset></div>
+<div><canvas id="swarm" role="img" aria-label="Illustration: bots and people both get through to the sign-up form."></canvas><p class="key"><span class="bot">Bots</span><span class="person">Real people</span><span>An illustration, not test results</span></p></div>
+<div class="moves"><div><h3>Fake sign-ups</h3><p>Bots open accounts in bulk with changing names, emails and speeds.</p><p class="stop"><strong>How you stop them</strong>Confirm an email or phone before an account can do anything, limit sign-ups per device and network, and challenge only the visitors who look suspicious.</p></div>
+<div><h3>Password guessing</h3><p>Bots try password after password on test accounts we create for this.</p><p class="stop"><strong>How you stop it</strong>Limit tries per account as well as per network, slow down repeat attempts, offer two-step sign-in, and alert your team to a spike.</p></div>
+<div><h3>Flooded forms</h3><p>Bots submit your contact, password reset and one-time code forms again and again.</p><p class="stop"><strong>How you stop it</strong>Cap codes and resets per person, add a hidden field that only bots fill in, and set a spending alert on text messages.</p></div></div>
+</div></section>
+<section class="finding"><div class="say"><h2>Every finding comes with its proof</h2><p class="lead">You see the request we sent, what came back and how to fix it. Your developers won't have to guess.</p><p><a href="https://securegraph.io/securegraph-sample-pentest-report.pdf">Read the full sample report</a></p></div>
+<div class="proof"><p class="note">From our sample report. This is not a real company.</p><h3>One customer can read another customer's invoices</h3>
+<pre>GET /api/invoices/inv_204
+signed in as <b>organization A</b>
+
+200 OK
+{ "id": "inv_204", 
+  "organization_id": <b>"org_b"</b> }</pre>
+<p><strong>Fix:</strong> look up the invoice by its ID and the caller's organization. Return 404 when they don't match.</p></div></section>
+<section class="band"><div class="wrap deal">
+<div><h2>What you get</h2><ul><li>A security test of one product, at no cost</li><li>Two calls with our founder, for scope and results</li><li>A bot swarm test of your sign-up, login and forms, if your product has them</li><li>Help choosing and setting up what stops the bots</li><li>A report you can share with whoever is asking</li><li>One retest after you make your fixes, with the bots sent in again</li><li>A badge and public page for your customers and partners, once you pass the retest</li></ul></div>
+<div><h2>What we ask</h2><ul><li>One tap to approve the scope before we test</li><li>Someone who can make the fixes</li><li>Honest feedback on what helped and what didn't</li><li>An introduction to another founder, if you found it useful</li></ul></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="head" style="margin-bottom:24px"><h2>Before you apply</h2></div>
+<details><summary>Why is it free?</summary><p>We're a young company and want to learn from founders while we work closely with them. We hope some of you will become customers. If you want to continue, <a href="https://securegraph.io/pricing">see the plans and the prices for your country</a>. You don't have to.</p></details>
+<details><summary>What does the quick scan check?</summary><p>It looks at your domain from the outside, the way any visitor can. It checks HTTPS, security headers, cookie settings, software versions your server gives away, and a short list of files that should never be public. It makes at most 40 requests. It does not log in, change anything or try to break in. Scans run twice a day, and we email you a short report. Each domain gets one. It isn't the full test, and you don't need it to apply.</p></details>
+<details><summary>Could a test break my product?</summary><p>Any test carries some risk, so we agree the limits first. You can choose a staging copy instead of your live product, and any action that changes your system needs a person to approve it.</p></details>
+<details><summary>Will the bot swarm slow my product down or fill it with fake accounts?</summary><p>We agree a time window and a limit on how many requests the bots can send, and we stop as soon as you ask. It isn't a flood meant to knock you offline. The bots use only accounts and addresses we control, never your customers' accounts or leaked passwords. We mark every account they create, so you can delete them afterwards. If your forms send text messages, we agree a cap first, so you don't get a surprise bill.</p></details>
+<details><summary>Can you stop every bot?</summary><p>No one can. The aim is to stop the easy, high-volume ones and make the rest slow and costly, without getting in the way of real customers. Your report shows what got through before and after your fixes.</p></details>
+<details><summary>Who sees my results?</summary><p>You and the SecureGraph people working on your test. We won't name you or share your findings in the founders' group, or anywhere else, unless you agree in writing.</p></details>
+<details><summary>What does the badge mean?</summary><p>It says what we tested, when, and that none of the critical or high-risk issues we reported were still open at the retest. It is not a certification or a promise that a product can't be hacked. You decide whether to publish it.</p></details>
+<details><summary>How do you choose the ten?</summary><p>Startups where a breach would do the most harm come first: fintech, healthtech, and others that handle sensitive personal data or must meet strict compliance and data protection rules, such as the NDPA, GDPR, PCI DSS or HIPAA. Any startup can still apply. We also look for a product that is already live, someone who can make the fixes, and a clear reason to do it now. If we can't take you in this round, we'll tell you.</p></details>
+</div></section>
+<section class="pass band"><div class="wrap"><div><h2>Know a founder who needs this?</h2><p>Send them the page. They'll see a plan for their own startup, not yours.</p></div><div class="row"><a class="btn" id="share" href="#">Share on WhatsApp</a><button class="btn quiet" id="copy" type="button">Copy link</button></div></div></section>
+</main>
+{{FOOTER}}
+<script src="config.js"></script><script src="plans.js"></script><script src="swarm.js"></script><script src="scan.js"></script><script src="index.js"></script>
+</body></html>

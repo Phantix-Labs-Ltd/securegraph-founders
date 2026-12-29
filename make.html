@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><title>Make a startup page</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex,nofollow"></head><body>
+<header><div class="wrap"><img src="logo.svg" alt="SecureGraph by Phantix" width="164" height="42"><span class="note">For the SecureGraph team</span></div></header>
+<main class="wrap tool" style="padding-bottom:72px"><div class="intro"><h1>Make a startup's page</h1><p class="lead">Fill this in after you accept a startup. When they reach the next stage, change it here and send them the new link.</p></div>
+<form id="form"><div class="two"><div><label class="name" for="n">Startup name</label><input type="text" id="n" maxlength="40" autocomplete="off"></div><div><label class="name" for="f">Founder's first name</label><input type="text" id="f" maxlength="30" autocomplete="off"></div>
+<div><label class="name" for="t">What you'll test</label><select id="t"></select></div><div><label class="name" for="r">Who is asking</label><select id="r"></select></div>
+<div><label class="name" for="s">Stage</label><select id="s"></select></div><div><label class="name" for="d">Date of the next step (optional)</label><input type="date" id="d"></div></div>
+<label class="check" for="w"><input type="checkbox" id="w" checked><span>Include the bot swarm test of their sign-up, login and forms.</span></label></form>
+<div class="out"><label class="name" for="text" style="margin:0">Message to send the founder</label><textarea id="text" readonly></textarea><div class="row"><button class="btn" id="copy" type="button">Copy message</button><a class="btn quiet" id="open" href="startup.html">See their page</a></div>
+<p class="note">Anyone with the link can open it, so never add findings or sensitive details.</p></div>
+<section style="margin-top:64px"><div class="intro"><h2>Give them their badge</h2><p class="lead">Do this after the retest. It uses the name and test type from the form above. Once the badge is live, send them the new message above, and their page will show the share button.</p></div>
+<form id="badge"><div class="two"><div><label class="name" for="tested">Test finished</label><input type="date" id="tested"></div><div><label class="name" for="retested">Retest passed</label><input type="date" id="retested"></div></div>
+<label class="check" for="passed"><input type="checkbox" id="passed"><span>None of the critical or high-risk issues we reported are still open.</span></label>
+<label class="check" for="held" id="heldrow"><input type="checkbox" id="held"><span>We sent the bots in again after the fixes and the agreed limits held. Leave this empty if you didn't, and the badge page won't mention bots.</span></label>
+<label class="check" for="agreed"><input type="checkbox" id="agreed"><span>The startup agreed in writing to publish this page and badge.</span></label></form>
+<div class="out"><label class="name" for="entry" style="margin:0">Add this to badges.json, then redeploy</label><textarea id="entry" readonly></textarea><div class="row"><button class="btn" id="copyEntry" type="button">Copy entry</button></div>
+<p class="note">To withdraw a badge, delete its entry and redeploy. The page and the badge image stop working everywhere.</p></div></section></main>
+<script src="config.js"></script><script src="plans.js"></script><script src="make.js"></script></body></html>

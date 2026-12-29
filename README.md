@@ -1,0 +1,39 @@
+# SecureGraph founders round
+
+The site at [founders.securegraph.io](https://founders.securegraph.io). Ten startups get a free, guided security test. A founder can also ask for a free quick scan of their own domain.
+
+It is a static site with no database and no dependencies. A small build (`node build.mjs`, Node 20 or later) writes the site to `dist/`.
+
+## Pages
+
+- `/` is the page to share. Founders see a plan for their startup, ask for a quick scan and apply on WhatsApp.
+- `/make` creates a private link for each accepted startup.
+- `/startup` shows a private page. Without a link's details, it shows an example.
+- `/tested/<id>` is a startup's public badge page. `/tested/<id>-share` is its share kit.
+- `/free-pentest/confirmed` and `/free-pentest/failed` are where the link in the quick scan email ends.
+
+## Settings
+
+- `config.js` holds the WhatsApp number, booking link, site address, number of places and the quick scan switch. Everything in it is public.
+- `plans.js` holds the wording for every plan.
+- `badges.json` lists the startups that passed. `/make` writes the entry for you. Delete an entry to withdraw a badge. A badge page mentions the bot swarm test only when the entry has `"swarm": true`.
+
+Private links carry the startup's name and stage in the link itself. Anyone with the link can open it, so never put findings there.
+
+## Quick scan
+
+1. A founder adds their domain and confirms that they can approve a test of it. The scan form opens under the domain.
+2. They enter a work email at the same domain and pass the Cloudflare Turnstile check.
+3. The page sends the request to `/api/v1/funnel/test-pentest`. `vercel.json` passes that and three other public scan routes to the SecureGraph API. No other API route is reachable through this site.
+4. SecureGraph emails a link. The scan joins the queue only after the founder opens it. The queue runs twice a day, and the report arrives by email.
+
+The checks in `scan.js` only give quick feedback. The API enforces every rule again, including one scan for each domain.
+
+For the emailed links to end on this site, set `FUNNEL_PUBLIC_BASE_URL=https://founders.securegraph.io` on the API after this site is live.
+
+The Turnstile check works only on `securegraph.io` and its subdomains, so you can't send a scan from localhost or a Vercel preview address.
+
+## Deploy
+
+1. In Vercel, import this repository and choose "Other" as the framework. `vercel.json` sets the rest.
+2. Add the domain `founders.securegraph.io`, then create the DNS record that Vercel shows you in Cloudflare. Set it to "DNS only".
