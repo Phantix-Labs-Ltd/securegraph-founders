@@ -156,6 +156,9 @@ footer .wrap{align-items:center}header a{display:inline-flex;align-items:center;
 .rest .hero .wrap,.rest .swarm,.rest .finding{grid-template-columns:minmax(0,1fr)}
 .rest .finding .proof{clip-path:inset(0 -100vmax)}
 }
+/* Room for a long startup name at the headline size. The name starts below the folded corner here, so it needs no padding. */
+@media(min-width:1100px){.sheet .who{padding-right:0}}
+@media(min-width:1400px){.wide .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px}}
 @media(min-width:1400px) and (min-height:880px){.hero .sheet{position:sticky;top:24px}}
 /* header links */
 header nav{display:flex;align-items:center;gap:8px 28px}header nav .text{text-decoration:none}header nav .text:hover{color:var(--white);text-decoration:underline}

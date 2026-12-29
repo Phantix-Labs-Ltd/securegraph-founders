@@ -8,6 +8,7 @@
   const stage = Math.min(4, Math.max(0, Number.isInteger(d.s) ? d.s : 0));
   $("demo").hidden = !demo; document.title = name + " security test";
   $("hello").textContent = first ? `Welcome, ${first}. ${name} is in.` : `${name} is in.`;
+  UTIL.fit($("hello"));
   $("line").textContent = `You have one of ${SITE.places} places. This page shows where your test is and what to do next.`;
   const day = /^\d{4}-\d{2}-\d{2}$/.test(d.d) ? new Date(d.d + "T12:00:00") : null;
   $("when").textContent = day && !isNaN(day) ? "Next step, " + day.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : "Your next step";
@@ -16,7 +17,7 @@
     const li = document.createElement("li"); li.textContent = label;
     li.className = i < stage ? "done" : i === stage ? "on" : ""; if (i === stage) li.setAttribute("aria-current", "step"); return li;
   }));
-  $("who").textContent = name; $("sub").textContent = "Security test plan for your " + type.noun; $("result").textContent = reason.result;
+  $("who").textContent = name; UTIL.fit($("who")); $("sub").textContent = "Security test plan for your " + type.noun; $("result").textContent = reason.result;
   $("tests").replaceChildren(...type.tests.map(([title, how]) => {
     const li = document.createElement("li"), a = document.createElement("strong"), b = document.createElement("span");
     a.textContent = title; b.textContent = how; li.append(a, b); return li;

@@ -17,7 +17,7 @@
     type: document.querySelector("[name=type]:checked").value, reason: document.querySelector("[name=reason]:checked").value });
   const draw = () => {
     const v = read(), plan = PLANS.types[v.type];
-    $("who").textContent = $("cardname").textContent = v.startup || "Your startup";
+    $("who").textContent = $("cardname").textContent = v.startup || "Your startup"; UTIL.fit($("who"));
     $("sub").textContent = "Security test plan for your " + plan.noun;
     $("tests").replaceChildren(...plan.tests.map(([title, how]) => {
       const li = document.createElement("li"), a = document.createElement("strong"), b = document.createElement("span");

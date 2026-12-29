@@ -45,6 +45,19 @@ window.UTIL = {
   wa(text, direct = true) { return "https://wa.me/" + (direct ? String(SITE.whatsapp).replace(/\D/g, "") : "") + "?text=" + encodeURIComponent(text); },
   // The sign-up page with the email filled in. The part after # never reaches a server or its logs.
   register(email) { return SITE.register + (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || "") && email.length <= 254 ? "#email=" + encodeURIComponent(email) : ""); },
+  // Sets a heading at the 16px text size when one long word, such as a startup's name, is too wide for its column, so the
+  // word never breaks. It uses no size in between, because the site has three text sizes only.
+  fit(el) {
+    const size = () => {
+      el.style.fontSize = ""; el.style.overflowWrap = "normal";
+      const css = getComputedStyle(el), pad = parseFloat(css.paddingLeft) + parseFloat(css.paddingRight);
+      const room = el.getBoundingClientRect().width - pad; el.style.width = "min-content"; // As wide as the longest word
+      const need = el.getBoundingClientRect().width - pad; el.style.width = el.style.overflowWrap = "";
+      if (room > 0 && need > room) el.style.fontSize = "16px";
+    };
+    size(); if (el.dataset.fit) return; el.dataset.fit = "1";
+    addEventListener("resize", size); document.fonts?.ready.then(size);
+  },
   // Opens another site in a new tab, so this one stays open. If the browser blocks the tab, it opens here instead.
   leave(url) { const tab = window.open(url, "_blank"); if (tab) tab.opener = null; else location.href = url; },
   async copy(text, button) {
