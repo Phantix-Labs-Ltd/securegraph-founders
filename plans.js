@@ -45,6 +45,8 @@ window.UTIL = {
   wa(text, direct = true) { return "https://wa.me/" + (direct ? String(SITE.whatsapp).replace(/\D/g, "") : "") + "?text=" + encodeURIComponent(text); },
   // The sign-up page with the email filled in. The part after # never reaches a server or its logs.
   register(email) { return SITE.register + (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || "") && email.length <= 254 ? "#email=" + encodeURIComponent(email) : ""); },
+  // Opens another site in a new tab, so this one stays open. If the browser blocks the tab, it opens here instead.
+  leave(url) { const tab = window.open(url, "_blank"); if (tab) tab.opener = null; else location.href = url; },
   async copy(text, button) {
     const before = button.textContent;
     try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; }
@@ -52,3 +54,9 @@ window.UTIL = {
     setTimeout(() => { button.textContent = before; }, 2200);
   }
 };
+// Every link that leaves this site opens in a new tab, including the ones whose address a script fills in.
+// The build reads this file too, and there is no page there.
+if (typeof document !== "undefined") document.addEventListener("click", e => {
+  const a = e.target.closest?.("a[href]");
+  if (a && /^https?:$/.test(a.protocol)) { const away = a.origin !== location.origin; a.target = away ? "_blank" : ""; a.rel = away ? "noopener" : ""; }
+}, true);

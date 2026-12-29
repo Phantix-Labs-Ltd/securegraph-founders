@@ -1,5 +1,5 @@
 // Copies the site into dist/ and creates a public page, a share kit and a badge image for each entry in badges.json.
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import vm from "node:vm";
 const window = {}; vm.runInNewContext(await readFile("config.js", "utf8"), { window });
 const plans = {}; vm.runInNewContext(await readFile("plans.js", "utf8"), { window: plans });
@@ -40,6 +40,9 @@ for (const b of JSON.parse(await readFile("badges.json", "utf8"))) {
 <div class="out"><h2>For your website</h2><img src="${b.id}.svg" width="230" height="80" alt="Badge preview"><textarea id="code" rows="4" readonly aria-label="Badge code"></textarea><div class="row"><button class="btn quiet" data-copy="code" type="button">Copy code</button></div></div></div></div></div></main>${foot}
 <script src="../config.js"></script><script src="../plans.js"></script><script src="../share.js"></script></body></html>`);
 }
+// Links to other sites open in a new tab. plans.js does the same for the links that scripts fill in.
+for (const f of await readdir("dist", { recursive: true })) if (f.endsWith(".html"))
+  await writeFile("dist/" + f, (await readFile("dist/" + f, "utf8")).replace(/<a (?=[^>]*href="https?:)(?![^>]*target=)/g, '<a target="_blank" rel="noopener" '));
 await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${url}/sitemap.xml\n`);
 await writeFile("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 await cp("og-tested.png", "dist/og-tested.png");

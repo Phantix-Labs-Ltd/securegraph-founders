@@ -54,7 +54,7 @@
         invited_by: from || null, scan_email: SCAN.email && SCAN.done === SCAN.host(v.link) ? SCAN.email : null }) }).catch(() => {});
     } catch {}
     saved.applied = 1; draw(); meanwhile();
-    location.href = UTIL.wa(`Hi, I'd like a place in the SecureGraph founders round.\n\nStartup: ${v.startup}\nTest: ${PLANS.types[v.type].label}\nLink: ${v.link}\nWho wants proof: ${PLANS.reasons[v.reason].label}\nI can approve a test of this product: Yes` + (SCAN.done && SCAN.done === SCAN.host(v.link) ? `\nQuick scan: requested for ${SCAN.done}` : "") + (from ? `\nInvited by: ${from}` : ""));
+    UTIL.leave(UTIL.wa(`Hi, I'd like a place in the SecureGraph founders round.\n\nStartup: ${v.startup}\nTest: ${PLANS.types[v.type].label}\nLink: ${v.link}\nWho wants proof: ${PLANS.reasons[v.reason].label}\nI can approve a test of this product: Yes` + (SCAN.done && SCAN.done === SCAN.host(v.link) ? `\nQuick scan: requested for ${SCAN.done}` : "") + (from ? `\nInvited by: ${from}` : "")));
   });
   const link = SITE.url + (from ? "/?from=" + encodeURIComponent(from) : "/");
   $("share").href = UTIL.wa(`SecureGraph is giving ten startups a free, guided security test, with priority for fintech, healthtech and others with strict compliance or data protection rules. This shows what they'd test first in yours: ${link}`, false);

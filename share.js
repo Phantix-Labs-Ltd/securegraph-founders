@@ -27,7 +27,7 @@
       if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text });
       if (navigator.share) return await navigator.share({ text });
     } catch (e) { if (e.name === "AbortError") return; }
-    location.href = UTIL.wa(text, false);
+    UTIL.leave(UTIL.wa(text, false));
   }));
   document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => UTIL.copy($(b.dataset.copy).value, b)));
 }

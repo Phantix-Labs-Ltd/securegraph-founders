@@ -12,6 +12,8 @@ It is a static site with no database and no dependencies. A small build (`node b
 - `/tested/<id>` is a startup's public badge page. `/tested/<id>-share` is its share kit.
 - `/free-pentest/confirmed` and `/free-pentest/failed` are where the link in the quick scan email ends.
 
+Every link that leaves this site opens in a new tab. `build.mjs` marks the fixed links and `plans.js` handles the ones that scripts fill in. The one exception is the automatic move from `/free-pentest/confirmed` to the sign-up page, because browsers block tabs that open without a click.
+
 ## Settings
 
 - `config.js` holds the WhatsApp number, booking link, site address, number of places and the quick scan switch. Everything in it is public.
