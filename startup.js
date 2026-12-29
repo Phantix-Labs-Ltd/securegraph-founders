@@ -31,6 +31,7 @@
   $("message").textContent = badge ? "Share your badge" : label;
   if (badge) $("next").textContent = "Your badge and public page are ready. Share them in one tap.";
   $("message").href = badge || (call && /^https:\/\//.test(SITE.booking) ? SITE.booking : UTIL.wa(`Hi, this is ${first || "the team"} from ${name}. ${words}${swarm && stage === 1 ? PLANS.swarmApproval : ""}`));
+  $("keep").hidden = demo || stage < 3;
   $("ask").hidden = stage === 2; $("ask").href = UTIL.wa(`Hi, this is ${first || "the team"} from ${name}. I have a question about our test: `);
   if (demo) { $("message").textContent = "See a plan for your startup"; $("message").href = "/"; }
   const link = SITE.url + "/?from=" + encodeURIComponent(name);

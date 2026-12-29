@@ -30,7 +30,8 @@
 <fieldset><legend>What should we test?</legend><div class="pick" id="type"></div></fieldset>
 <fieldset><legend>Who wants proof that it's secure?</legend><div class="pick" id="reason"></div></fieldset>
 <div><button class="btn" id="send" type="submit">Apply on WhatsApp</button><p class="error" id="error" role="alert"></p>
-<p class="note">When you apply, we save these answers and open WhatsApp. The full test starts only after you approve the scope.</p></div>
+<p class="note" id="sendnote">When you apply, we save these answers and open WhatsApp. The full test starts only after you approve the scope.</p></div>
+<section class="scan" id="meanwhile" aria-labelledby="meantitle" hidden><h2 id="meantitle">You don't have to wait for us</h2><p class="note">Run a free pentest of your own domain today, whether or not you get a place. You don't need a card.</p><div><a class="btn quiet" href="https://console.securegraph.io/register">Run a free pentest</a></div></section>
 </form></div>
 <aside class="sheet" aria-live="polite" aria-label="Your test plan">
 <div><p class="who" id="who">Your startup</p><p class="sub" id="sub"></p></div>
@@ -77,6 +78,7 @@ signed in as <b>organization A</b>
 <details><summary>Who sees my results?</summary><p>You and the SecureGraph people working on your test. We won't name you or share your findings in the founders' group, or anywhere else, unless you agree in writing.</p></details>
 <details><summary>What does the badge mean?</summary><p>It says what we tested, when, and that none of the critical or high-risk issues we reported were still open at the retest. It is not a certification or a promise that a product can't be hacked. You decide whether to publish it.</p></details>
 <details><summary>How do you choose the ten?</summary><p>Startups where a breach would do the most harm come first: fintech, healthtech, and others that handle sensitive personal data or must meet strict compliance and data protection rules, such as the NDPA, GDPR, PCI DSS or HIPAA. Any startup can still apply. We also look for a product that is already live, someone who can make the fixes, and a clear reason to do it now. If we can't take you in this round, we'll tell you.</p></details>
+<details><summary>What if I don't get a place?</summary><p>You can still run a free pentest in SecureGraph, and you don't need a card. Create an account, prove that the domain is yours, and our pentest agent tests it without changing anything. Your report shows every finding with its severity and evidence. The steps to fix them come with a paid plan. <a href="https://console.securegraph.io/register">Run a free pentest</a></p></details>
 </div></section>
 <section class="pass band"><div class="wrap"><div><h2>Know a founder who needs this?</h2><p>Send them the page. They'll see a plan for their own startup, not yours.</p></div><div class="row"><a class="btn" id="share" href="#">Share on WhatsApp</a><button class="btn quiet" id="copy" type="button">Copy link</button></div></div></section>
 </main>

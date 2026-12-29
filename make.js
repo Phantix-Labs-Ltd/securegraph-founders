@@ -11,9 +11,12 @@
     $("entry").value = ok ? JSON.stringify({ id: slug(n), name: n, type: $("t").value, tested: $("tested").value, retested: $("retested").value, ...(swarm && $("held").checked ? { swarm: true } : {}) }, null, 2) : "";
     $("entry").placeholder = "Fill in the startup, both dates and both confirmations."; $("copyEntry").disabled = !ok;
     $("text").value = ready ? `Hi ${f || "there"}, here is ${n}'s private page for your SecureGraph security test. It shows your plan and your next step:\n\n${SITE.url}/startup${hash}` : "";
+    $("sorry").value = ready ? `Hi ${f || "there"}, thank you for applying to the SecureGraph founders round. We couldn't give ${n} one of the ten places this time.\n\nYou can still test your product today. Run a free pentest here, no card needed: ${SITE.register}\n\nCreate an account and prove that the domain is yours. You'll get a report of every finding with its evidence. If you get stuck, reply here and I'll help.` : "";
+    $("sorry").placeholder = "Add the startup's name to create the message."; $("copySorry").disabled = !ready;
     $("text").placeholder = "Add the startup's name to create the message."; $("copy").disabled = !ready; $("open").href = ready ? "startup.html" + hash : "startup.html";
   };
   $("form").addEventListener("input", draw); $("badge").addEventListener("input", draw); $("badge").addEventListener("submit", e => e.preventDefault());
+  $("copySorry").addEventListener("click", e => UTIL.copy($("sorry").value, e.currentTarget));
   $("copyEntry").addEventListener("click", e => UTIL.copy($("entry").value, e.currentTarget)); $("form").addEventListener("submit", e => e.preventDefault()); draw();
   $("copy").addEventListener("click", e => UTIL.copy($("text").value, e.currentTarget));
 }

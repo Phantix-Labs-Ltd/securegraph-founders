@@ -25,7 +25,7 @@
     }));
     $("bots").hidden = !plan.swarm; $("swarmtext").textContent = plan.swarm || ""; SWARM.name(v.startup);
     $("result").textContent = PLANS.reasons[v.reason].result;
-    try { localStorage.setItem(KEY, JSON.stringify({ ...v, scanned: SCAN.done })); } catch {}
+    try { localStorage.setItem(KEY, JSON.stringify({ ...v, scanned: SCAN.done, applied: saved.applied })); } catch {}
     ready();
   };
   const missing = v => !SCAN.host(v.link) ? ["link", "Add a link to your product, such as yourstartup.com."] : !$("own").checked ? ["own", "Confirm that you can approve a test of this product."] : null;
@@ -33,9 +33,15 @@
   const ready = () => { const gap = missing(read()); if (!SITE.open) return; $("send").setAttribute("aria-disabled", String(Boolean(gap))); $("send").title = gap ? gap[1] : ""; };
   SCAN.start({ link: $("link"), own: $("own"), scanned: saved.scanned, changed: draw });
   $("apply").addEventListener("input", draw); draw();
-  if (!SITE.open) { $("send").disabled = true; $("send").textContent = "This round is full"; }
+  // Going back from WhatsApp, the browser fills the form in again after this script has run.
+  addEventListener("pageshow", () => { draw(); $("own").dispatchEvent(new Event("change")); $("link").dispatchEvent(new Event("change")); });
+  // The places go to ten startups. Everyone else can still test their product, so no path ends without the free pentest.
+  const meanwhile = () => { $("meanwhile").hidden = false; };
+  if (saved.applied && SITE.open) meanwhile();
+  if (!SITE.open) { $("send").hidden = true; $("sendnote").textContent = "All ten places in this round are taken."; $("meantitle").textContent = "You can still test your product"; $("meanwhile").querySelector(".note").textContent = "Run a free pentest of your own domain today. You don't need a card."; $("meanwhile").querySelector(".btn").classList.remove("quiet"); meanwhile(); }
   $("apply").addEventListener("submit", e => {
     e.preventDefault();
+    if (!SITE.open) return;
     const v = read(), gap = missing(v);
     $("error").textContent = gap ? gap[1] : "";
     if (gap) return $(gap[0]).focus();
@@ -45,6 +51,7 @@
         link: v.link, startup: v.startup || SCAN.host(v.link).slice(0, 60), test: v.type, asked_by: v.reason, authorized: true,
         invited_by: from || null, scan_email: SCAN.email && SCAN.done === SCAN.host(v.link) ? SCAN.email : null }) }).catch(() => {});
     } catch {}
+    saved.applied = 1; draw(); meanwhile();
     location.href = UTIL.wa(`Hi, I'd like a place in the SecureGraph founders round.\n\nStartup: ${v.startup}\nTest: ${PLANS.types[v.type].label}\nLink: ${v.link}\nWho wants proof: ${PLANS.reasons[v.reason].label}\nI can approve a test of this product: Yes` + (SCAN.done && SCAN.done === SCAN.host(v.link) ? `\nQuick scan: requested for ${SCAN.done}` : "") + (from ? `\nInvited by: ${from}` : ""));
   });
   const link = SITE.url + (from ? "/?from=" + encodeURIComponent(from) : "/");

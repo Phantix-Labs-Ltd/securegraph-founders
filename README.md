@@ -7,7 +7,7 @@ It is a static site with no database and no dependencies. A small build (`node b
 ## Pages
 
 - `/` is the page to share. Founders see a plan for their startup, ask for a quick scan and apply on WhatsApp.
-- `/make` creates a private link for each accepted startup.
+- `/make` creates a private link for each accepted startup, and a message for the ones you can't take.
 - `/startup` shows a private page. Without a link's details, it shows an example.
 - `/tested/<id>` is a startup's public badge page. `/tested/<id>-share` is its share kit.
 - `/free-pentest/confirmed` and `/free-pentest/failed` are where the link in the quick scan email ends.
@@ -36,6 +36,10 @@ The Turnstile check works only on `securegraph.io` and its subdomains, so you ca
 ## Applications
 
 When a founder taps "Apply on WhatsApp", the page also posts the same answers to `/api/v1/funnel/founders`. They appear in the staff portal under Demos, with the source "founders-round", even if the message is never sent.
+
+## Turning applicants into users
+
+Only ten startups get a guided test. Everyone else is pointed to the free pentest in the console: after they tap Apply, when the round is full (`open: false`), on the scan confirmation page, in the questions, and in the "Not in this round" message on `/make`.
 
 ## Deploy
 
