@@ -14,6 +14,8 @@ It is a static site with no database and no dependencies. A small build (`node b
 
 Every link that leaves this site opens in a new tab. `build.mjs` marks the fixed links and `plans.js` handles the ones that scripts fill in. The one exception is the automatic move from `/free-pentest/confirmed` to the sign-up page, because browsers block tabs that open without a click.
 
+On desktop, a card with Apply on WhatsApp and Run a free pentest stays on screen from the top of the page to the footer. It uses the same form, so an incomplete one takes the founder back to the field that is missing.
+
 ## Settings
 
 - `config.js` holds the WhatsApp number, booking link, site address, number of places and the quick scan switch. Everything in it is public.

@@ -10,9 +10,10 @@
 <meta property="og:image" content="{{URL}}/og.png">
 <meta property="og:url" content="{{URL}}">
 <meta name="twitter:card" content="summary_large_image">
-</head><body>
-<header><div class="wrap"><a href="https://securegraph.io"><img src="logo.svg" alt="SecureGraph by Phantix" width="164" height="42"></a><a class="text" href="#how">How it works</a></div></header>
+</head><body class="wide">
+<header><div class="wrap"><a href="https://securegraph.io"><img src="logo.svg" alt="SecureGraph by Phantix" width="164" height="42"></a><nav aria-label="Main"><a class="text how" href="#how">How it works</a><a class="text" href="https://securegraph.io/blog">Blog</a><a class="text" href="https://docs.securegraph.io">Docs</a><a data-register class="btn quiet" href="https://console.securegraph.io/register">Run a free pentest</a></nav></div></header>
 <main>
+<div class="rest">
 <section class="hero"><div class="wrap">
 <div>
 <div class="intro"><h1>What would we test first in your startup?</h1>
@@ -40,6 +41,11 @@
 <div class="result"><span>What you'd walk away with</span><p id="result"></p></div>
 </aside>
 </div></section>
+<div class="rail"><div class="wrap"><aside class="keep" aria-label="Apply or test now">
+<div><p class="for" id="cardname">Your startup</p><p class="note">Free security test</p></div>
+<div class="acts"><button class="btn" id="cardsend" type="submit" form="apply">Apply on WhatsApp</button><a data-register class="btn quiet" href="https://console.securegraph.io/register">Run a free pentest</a></div>
+<dl><div><dt>Price</dt><dd>Free</dd></div><div><dt>Places</dt><dd>Ten startups</dd></div><div><dt>Calls with our founder</dt><dd>Two</dd></div><div><dt>Retest after your fixes</dt><dd>Included</dd></div></dl>
+</aside></div></div>
 <section class="stone band" id="how"><div class="wrap">
 <div class="head"><h2>From first call to fixed</h2><p class="lead">You get a private page for your startup that shows where your test is and what happens next.</p></div>
 <ol class="steps">
@@ -81,6 +87,7 @@ signed in as <b>organization A</b>
 <details><summary>What if I don't get a place?</summary><p>You can still run a free pentest in SecureGraph, and you don't need a card. Create an account, prove that the domain is yours, and our pentest agent tests it without changing anything. Your report shows every finding with its severity and evidence. The steps to fix them come with a paid plan. <a data-register href="https://console.securegraph.io/register">Run a free pentest</a></p></details>
 </div></section>
 <section class="pass band"><div class="wrap"><div><h2>Know a founder who needs this?</h2><p>Send them the page. They'll see a plan for their own startup, not yours.</p></div><div class="row"><a class="btn" id="share" href="#">Share on WhatsApp</a><button class="btn quiet" id="copy" type="button">Copy link</button></div></div></section>
+</div>
 </main>
 {{FOOTER}}
 <script src="config.js"></script><script src="plans.js"></script><script src="swarm.js"></script><script src="scan.js"></script><script src="index.js"></script>

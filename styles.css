@@ -8,7 +8,8 @@ h1,h2,h3,p,ol,ul,dl,dd{margin:0}ol,ul{padding:0;list-style:none}
 h1{font-size:clamp(32px,3.4vw,48px);line-height:1.05;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
 h2{font-size:clamp(32px,3.4vw,48px);line-height:1.1;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
 h3{font-size:16px;line-height:1.3;font-weight:600}
-.wrap{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
+:root{--page:1200px}
+.wrap{max-width:var(--page);margin:auto;padding-inline:max(16px,4vw)}
 .band{padding-block:clamp(48px,7vw,96px)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
 header img{width:164px;height:auto}
@@ -62,7 +63,7 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--white);box-shadow:0 0 0 100
 .deal h2{margin-bottom:20px}
 .deal li{padding-block:14px;border-top:1px solid var(--line)}
 .deal li:last-child{border-bottom:1px solid var(--line)}
-.finding{background:var(--panel);padding-inline:max(0px,calc((100% - 1200px)/2));display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.finding{background:var(--panel);padding-inline:max(0px,calc((100% - var(--page))/2));display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
 .finding>*{padding:clamp(24px,4vw,56px) max(16px,4vw)}
 .finding .say{display:grid;gap:16px;align-content:center}
 /* the text keeps to the page column, and the shadow carries the background to the right edge */
@@ -133,3 +134,30 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:inline-fl
 footer .wrap{align-items:center}header a{display:inline-flex;align-items:center;min-height:44px}
 .outcome{padding-block:clamp(48px,8vw,112px)}.outcome .wrap{display:grid;gap:20px;justify-items:start}
 #send~.note{margin-top:12px}.more{margin-top:16px}
+/* the card that stays on screen on desktop. The page grows by the card's width, so the sections keep their room. */
+.rail{display:none}
+@media(min-width:1100px){
+.wide{--page:1548px;--side:max(16px,4vw);--card:300px;--gap:48px}
+.rest{position:relative}
+.rail{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
+.rail .wrap{height:100%;padding-block:clamp(20px,3vw,40px) 24px}
+.keep{position:sticky;top:24px;width:var(--card);margin-left:auto;pointer-events:auto;display:grid;gap:18px;padding:20px;border:1px solid #55555a;border-radius:4px;background:var(--panel);color:var(--white);color-scheme:dark}
+.keep .for{font-weight:600;overflow-wrap:anywhere}
+.keep .acts{display:grid;gap:10px}
+.keep dl{border-top:1px solid var(--line);font-size:14px}
+.keep dl div{display:flex;justify-content:space-between;gap:12px;padding-block:11px;border-bottom:1px solid var(--line)}
+.keep dl div:last-child{border-bottom:0;padding-bottom:0}
+.keep dt{color:var(--soft)}.keep dd{font-weight:600;text-align:right}
+.rest>section>.wrap{padding-right:calc(var(--side) + var(--card) + var(--gap))}
+.rest .finding{padding-right:calc(max(0px,(100% - var(--page))/2) + var(--card) + var(--gap))}
+}
+@media(min-width:1100px) and (max-width:1399px){
+.rest .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rest .hero .wrap,.rest .swarm,.rest .finding{grid-template-columns:minmax(0,1fr)}
+.rest .finding .proof{clip-path:inset(0 -100vmax)}
+}
+@media(min-width:1400px) and (min-height:880px){.hero .sheet{position:sticky;top:24px}}
+/* header links */
+header nav{display:flex;align-items:center;gap:8px 28px}header nav .text{text-decoration:none}header nav .text:hover{color:var(--white);text-decoration:underline}
+header nav .btn{min-height:44px;padding:8px 16px;font-size:14px}
+@media(max-width:700px){.wide header .wrap{flex-wrap:wrap;gap:8px}.wide header nav{width:100%;gap:20px}.wide header nav .how{display:none}.wide header nav .btn{margin-left:auto}}

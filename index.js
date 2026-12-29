@@ -17,7 +17,7 @@
     type: document.querySelector("[name=type]:checked").value, reason: document.querySelector("[name=reason]:checked").value });
   const draw = () => {
     const v = read(), plan = PLANS.types[v.type];
-    $("who").textContent = v.startup || "Your startup";
+    $("who").textContent = $("cardname").textContent = v.startup || "Your startup";
     $("sub").textContent = "Security test plan for your " + plan.noun;
     $("tests").replaceChildren(...plan.tests.map(([title, how]) => {
       const li = document.createElement("li"), a = document.createElement("strong"), b = document.createElement("span");
@@ -40,7 +40,7 @@
   // Once we know the email from the quick scan, the sign-up page opens with it filled in.
   const signup = () => document.querySelectorAll("[data-register]").forEach(a => { a.href = UTIL.register(SCAN.email); });
   if (saved.applied && SITE.open) meanwhile();
-  if (!SITE.open) { $("send").hidden = true; $("sendnote").textContent = "All ten places in this round are taken."; $("meantitle").textContent = "You can still test your product"; $("meanwhile").querySelector(".note").textContent = "Run a free pentest of your own domain today. You don't need a card."; $("meanwhile").querySelector(".btn").classList.remove("quiet"); meanwhile(); }
+  if (!SITE.open) { $("send").hidden = $("cardsend").hidden = true; $("cardsend").nextElementSibling.classList.remove("quiet"); $("sendnote").textContent = "All ten places in this round are taken."; $("meantitle").textContent = "You can still test your product"; $("meanwhile").querySelector(".note").textContent = "Run a free pentest of your own domain today. You don't need a card."; $("meanwhile").querySelector(".btn").classList.remove("quiet"); meanwhile(); }
   $("apply").addEventListener("submit", e => {
     e.preventDefault();
     if (!SITE.open) return;
