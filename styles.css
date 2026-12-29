@@ -130,4 +130,4 @@ footer .wrap{padding-block:32px;display:flex;flex-wrap:wrap;gap:10px 24px;justif
 footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}footer nav a:hover{color:var(--white);text-decoration:underline}
 footer .wrap{align-items:center}header a{display:inline-flex;align-items:center;min-height:44px}
 .outcome{padding-block:clamp(48px,8vw,112px)}.outcome .wrap{display:grid;gap:20px;justify-items:start}
-#send~.note{margin-top:12px}
+#send~.note{margin-top:12px}.more{margin-top:16px}

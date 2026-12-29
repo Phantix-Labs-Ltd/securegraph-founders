@@ -31,7 +31,9 @@
   $("message").textContent = badge ? "Share your badge" : label;
   if (badge) $("next").textContent = "Your badge and public page are ready. Share them in one tap.";
   $("message").href = badge || (call && /^https:\/\//.test(SITE.booking) ? SITE.booking : UTIL.wa(`Hi, this is ${first || "the team"} from ${name}. ${words}${swarm && stage === 1 ? PLANS.swarmApproval : ""}`));
-  $("keep").hidden = demo || stage < 3;
+  // The ten get our time, not a sign-up link. What comes next is a conversation.
+  $("after").textContent = `We won't leave you with a report and a login. We'll talk about where ${demo || d.n ? name : "your product"} is heading, and if you want to keep testing it, we'll set that up with you.`;
+  $("plan").href = demo ? "/" : UTIL.wa(`Hi, this is ${first || "the team"} from ${name}. I'd like to talk about what comes next after our test.`);
   $("ask").hidden = stage === 2; $("ask").href = UTIL.wa(`Hi, this is ${first || "the team"} from ${name}. I have a question about our test: `);
   if (demo) { $("message").textContent = "See a plan for your startup"; $("message").href = "/"; }
   const link = SITE.url + "/?from=" + encodeURIComponent(name);

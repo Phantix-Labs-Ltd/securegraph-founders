@@ -11,7 +11,7 @@ const foot = `<footer><div class="wrap"><span>© ${new Date().getFullYear()} Pha
 const page = async f => writeFile("dist/" + f, (await readFile(f, "utf8")).replaceAll("{{URL}}", url).replaceAll("{{FOOTER}}", foot));
 await cp("fonts", "dist/fonts", { recursive: true }); await mkdir("dist/free-pentest");
 for (const f of ["index.html", "startup.html", "make.html", "free-pentest/confirmed.html", "free-pentest/failed.html", "404.html"]) await page(f);
-for (const f of ["config.js", "plans.js", "styles.css", "index.js", "swarm.js", "scan.js", "failed.js", "startup.js", "make.js", "share.js", "logo.svg", "mark.svg", "og.png"]) await cp(f, "dist/" + f);
+for (const f of ["config.js", "plans.js", "styles.css", "index.js", "swarm.js", "scan.js", "failed.js", "confirmed.js", "startup.js", "make.js", "share.js", "logo.svg", "mark.svg", "og.png"]) await cp(f, "dist/" + f);
 const mark = (await readFile("mark.svg", "utf8")).match(/ d="([^"]+)"/)[1], seen = new Set(), urls = [url + "/"];
 const head = (title, robots, extra = "") => `<!DOCTYPE html>
 <html lang="en"><head><title>${title}</title>

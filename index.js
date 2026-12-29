@@ -31,12 +31,14 @@
   const missing = v => !SCAN.host(v.link) ? ["link", "Add a link to your product, such as yourstartup.com."] : !$("own").checked ? ["own", "Confirm that you can approve a test of this product."] : null;
   // The button looks off until the form is complete. It still takes a click, so that a phone user hears what is missing.
   const ready = () => { const gap = missing(read()); if (!SITE.open) return; $("send").setAttribute("aria-disabled", String(Boolean(gap))); $("send").title = gap ? gap[1] : ""; };
-  SCAN.start({ link: $("link"), own: $("own"), scanned: saved.scanned, changed: draw });
+  SCAN.start({ link: $("link"), own: $("own"), scanned: saved.scanned, changed: () => { draw(); signup(); } });
   $("apply").addEventListener("input", draw); draw();
   // Going back from WhatsApp, the browser fills the form in again after this script has run.
   addEventListener("pageshow", () => { draw(); $("own").dispatchEvent(new Event("change")); $("link").dispatchEvent(new Event("change")); });
   // The places go to ten startups. Everyone else can still test their product, so no path ends without the free pentest.
-  const meanwhile = () => { $("meanwhile").hidden = false; };
+  const meanwhile = () => { $("meanwhile").hidden = false; signup(); };
+  // Once we know the email from the quick scan, the sign-up page opens with it filled in.
+  const signup = () => document.querySelectorAll("[data-register]").forEach(a => { a.href = UTIL.register(SCAN.email); });
   if (saved.applied && SITE.open) meanwhile();
   if (!SITE.open) { $("send").hidden = true; $("sendnote").textContent = "All ten places in this round are taken."; $("meantitle").textContent = "You can still test your product"; $("meanwhile").querySelector(".note").textContent = "Run a free pentest of your own domain today. You don't need a card."; $("meanwhile").querySelector(".btn").classList.remove("quiet"); meanwhile(); }
   $("apply").addEventListener("submit", e => {

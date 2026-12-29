@@ -43,6 +43,8 @@ window.UTIL = {
   encode(o) { return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); },
   decode(s) { try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)))); } catch { return null; } },
   wa(text, direct = true) { return "https://wa.me/" + (direct ? String(SITE.whatsapp).replace(/\D/g, "") : "") + "?text=" + encodeURIComponent(text); },
+  // The sign-up page with the email filled in. The part after # never reaches a server or its logs.
+  register(email) { return SITE.register + (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || "") && email.length <= 254 ? "#email=" + encodeURIComponent(email) : ""); },
   async copy(text, button) {
     const before = button.textContent;
     try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; }

@@ -39,7 +39,13 @@ When a founder taps "Apply on WhatsApp", the page also posts the same answers to
 
 ## Turning applicants into users
 
-Only ten startups get a guided test. Everyone else is pointed to the free pentest in the console: after they tap Apply, when the round is full (`open: false`), on the scan confirmation page, in the questions, and in the "Not in this round" message on `/make`.
+The goal is that every founder who comes here ends up using SecureGraph.
+
+**After the quick scan.** `/free-pentest/confirmed` opens the console sign-up page after six seconds. The API adds the confirmed email to the address after `#email=`, and the sign-up page fills it in. The report email carries the same link. The part after `#` is never sent to a server.
+
+**The ten.** They work with the team in person. Their private page never sends them to a sign-up form. It offers a conversation about what comes next.
+
+**Everyone else.** They are pointed to the free pentest in the console: after they tap Apply, when the round is full (`open: false`), on the scan confirmation page, in the questions, and in the "Not in this round" message on `/make`.
 
 ## Deploy
 
